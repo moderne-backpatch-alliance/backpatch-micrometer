@@ -1,0 +1,22 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 1.8.13.1-backpatch-00001
+baseline: v1.8.13+backpatch.baseline
+fixes:
+  - cve: CVE-2026-40984
+    upstream_fix_url: https://github.com/micrometer-metrics/micrometer/commit/36da131525228188a36779a28471a76c79213dd4
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40984
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-micrometer/compare/959bb24~1...3361b8a
+    basis: adapted
+    artifacts:
+      - io.micrometer:micrometer-core
+      - io.micrometer:micrometer-jersey2
+    note: New in this release; ported onto 1.8.13; fixed at 1.8.13.1-backpatch-00001 (backpatch-micrometer@959bb24..3361b8a).
+tests:
+  commit: 3361b8a2eb02c7ac6e3d6e0690d54418e177586b
+  command: ./gradlew --no-daemon --no-build-cache -I grgit-402.gradle --update-locks org.ajoberstar.grgit:grgit-core --continue :micrometer-core:test :micrometer-jersey2:test (the tag's Gradle 7.6 wrapper, -Duser.language=en -Duser.country=US; the report decides)
+  runtime: OpenJDK 18.0.2 (Temurin-18.0.2+9), Gradle 7.6 wrapper of the repository
+  report: micrometer-core-1.8.13.1-backpatch-00001-tests.zip
+  report_sha256: 5837477054f8b126b3f49ffc89ba477985739ec282883296485127ec4d46ee36
+  result: pass
+  note: 726 tests at the patch commit, 13 of them skipped by the suite, 0 failed, 0 errors.
