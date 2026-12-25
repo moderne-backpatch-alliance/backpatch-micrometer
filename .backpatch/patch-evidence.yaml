@@ -1,0 +1,22 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 1.13.15.1-backpatch-00001
+baseline: v1.13.15+backpatch.baseline
+fixes:
+  - cve: CVE-2026-40984
+    upstream_fix_url: https://github.com/micrometer-metrics/micrometer/commit/36da131525228188a36779a28471a76c79213dd4
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40984
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-micrometer/commit/dae8ae7
+    basis: backport
+    artifacts:
+      - io.micrometer:micrometer-core
+      - io.micrometer:micrometer-jetty12
+    note: New in this release; ported onto 1.13.15; fixed at 1.13.15.1-backpatch-00001 (backpatch-micrometer@dae8ae7).
+tests:
+  commit: dae8ae77d863b290b143c2d62aeabc007a028e50
+  command: ./gradlew --no-daemon --no-build-cache --continue :micrometer-core:test :micrometer-jetty12:test (the tag's Gradle wrapper, -Duser.language=en -Duser.country=US; the report decides)
+  runtime: OpenJDK 21 (Zulu), Gradle wrapper of the repository
+  report: micrometer-core-1.13.15.1-backpatch-00001-tests.zip
+  report_sha256: 8d49dbd31df8bca2383e708db025442212c37361007f7b1612f23daca03de060
+  result: pass
+  note: 1029 tests at the patch commit, 14 of them skipped by the suite, 0 failed, 0 errors. 4 of 30 of CVE-2026-40984's tests fail without the fix and pass with it (HttpJakartaServletRequestTagsTest#unknownMethodShouldContributeUnknownMethodTagValue(), JerseyKeyValuesTests#unknownMethodShouldResultInUnknownTagValue(), JerseyTagsTests#unknownMethodShouldResultInUnknownTagValue(), ...).
